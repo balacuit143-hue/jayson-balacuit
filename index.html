@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jayson L. Balacuit | Executive Virtual Assistant</title>
+    
+    <link rel="icon" type="image/png" href="image_119dff.png">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Color Palette Variables */
+        :root {
+            --brand-red: #822222;
+            --brand-black: #111111;
+            --brand-gold: #D4AF37;
+            --brand-white: #FFFFFF;
+            --bg-light: #F8F9FA;
+            --font-heading: 'Poppins', sans-serif;
+            --font-body: 'Montserrat', sans-serif;
+        }
+
+        /* Base Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--brand-white);
+            color: var(--brand-black);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+        }
+
+        /* Navigation */
+        header {
+            background-color: var(--brand-black);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 999;
+            border-bottom: 3px solid var(--brand-gold);
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+
+        .brand-logo img {
+            height: 50px;
+            width: auto;
+        }
+
+        .brand-name {
+            color: var(--brand-white);
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+        }
+
+        .brand-name span {
+            color: var(--brand-gold);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--brand-white);
+            text-decoration: none;
+            font-family: var(--font-heading);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--brand-gold);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--brand-black) 50%, var(--brand-red) 100%);
+            padding: 150px 20px 80px;
+            color: var(--brand-white);
+            position: relative;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background-color: var(--brand-gold);
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 10px;
+        }
+
+        .hero-content h1 span {
+            color: var(--brand-gold);
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            font-weight: 400;
+            margin-bottom: 20px;
+            color: #DDD;
+        }
+
+        .hero-quote {
+            font-style: italic;
+            border-left: 4px solid var(--brand-gold);
+            padding-left: 15px;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            font-family: var(--font-heading);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-weight: 600;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--brand-gold);
+            color: var(--brand-black);
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            border-color: var(--brand-gold);
+            color: var(--brand-gold);
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 450px;
+            display: block;
+            margin: 0 auto;
+            border-bottom: 5px solid var(--brand-gold);
+            filter: drop-shadow(0px 10px 20px rgba(0,0,0,0.5));
+        }
+
+        /* Shared Section Styles */
+        section {
+            padding: 80px 20px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 4px;
+            background-color: var(--brand-red);
+            bottom: -10px;
+            left: 25%;
+        }
+
+        .section-header span {
+            color: var(--brand-gold);
+        }
+
+        /* About Section */
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-left: 8px solid var(--brand-red);
+            border-top: 8px solid var(--brand-gold);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .brand-statement {
+            background-color: var(--bg-light);
+            padding: 20px;
+            border-left: 4px solid var(--brand-gold);
+            margin: 20px 0;
+            font-weight: 500;
+        }
+
+        .core-values {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .value-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+
+        .value-item i {
+            color: var(--brand-gold);
+            font-style: normal;
+            background: var(--brand-black);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.8rem;
+        }
+
+        /* Resume/Education Section */
+        .resume-section {
+            background-color: var(--bg-light);
+        }
+
+        .resume-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .resume-card {
+            background: var(--brand-white);
+            padding: 30px;
+            border-top: 4px solid var(--brand-red);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .resume-card h3 {
+            color: var(--brand-red);
+            margin-bottom: 15px;
+        }
+
+        /* Services Section */
+        .services-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .service-box {
+            border: 1px solid #EEE;
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .service-box:hover {
+            border-color: var(--brand-gold);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .service-box h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--brand-black);
+            text-transform: uppercase;
+        }
+
+        .service-box ul {
+            list-style: none;
+        }
+
+        .service-box ul li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+            font-size: 0.9rem;
+        }
+
+        .service-box ul li::before {
+            content: '■';
+            color: var(--brand-red);
+            position: absolute;
+            left: 0;
+            font-size: 0.7rem;
+            top: 4px;
+        }
+
+        /* Tech Stack */
+        .tech-stack {
+            background-color: var(--brand-black);
+            color: var(--brand-white);
+        }
+
+        .tech-stack .section-header h2::after {
+            background-color: var(--brand-gold);
+        }
+
+        .tech-tags {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .tech-tag {
+            background-color: #222;
+            padding: 10px 20px;
+            border: 1px solid #444;
+            border-radius: 4px;
+            font-family: var(--font-heading);
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .tech-tag:hover {
+            border-color: var(--brand-gold);
+            color: var(--brand-gold);
+        }
+
+        /* Contact Section */
+        .contact-info {
+            max-width: 800px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+
+        .contact-card {
+            background-color: var(--bg-light);
+            padding: 30px 20px;
+            border-bottom: 3px solid var(--brand-red);
+        }
+
+        .contact-card h4 {
+            color: var(--brand-red);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .contact-card a, .contact-card p {
+            color: var(--brand-black);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .contact-card a:hover {
+            color: var(--brand-gold);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--brand-black);
+            color: #888;
+            text-align: center;
+            padding: 25px 20px;
+            font-size: 0.9rem;
+            border-top: 1px solid #333;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .hero-container, .about-container, .resume-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .hero-image {
+                order: -1;
+            }
+
+            .nav-links {
+                display: none; /* In a full build, add a hamburger menu here */
+            }
+            
+            .core-values {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="navbar">
+            <a href="#" class="brand-logo">
+                <img src="image_119dff.png" alt="JB Logo">
+                <div class="brand-name">JAYSON <span>BALACUIT</span></div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#background">Background</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Jayson <span>Balacuit</span></h1>
+                <p class="hero-subtitle">Executive Virtual Assistant with an IT Background</p>
+                <p class="hero-quote">"Technology Meets Executive Excellence."</p>
+                <a href="#contact" class="btn btn-primary">Work With Me</a>
+            </div>
+            <div class="hero-image">
+                <img src="1.png" alt="Jayson Balacuit Professional Shot">
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="about-container">
+            <div class="about-image">
+                <img src="2.png" alt="Jayson Balacuit About Portrait">
+            </div>
+            <div class="about-text">
+                <div class="section-header" style="text-align: left; margin-bottom: 20px;">
+                    <h2>About <span>Me</span></h2>
+                </div>
+                <p>I am a detail-oriented and adaptable IT graduate with hands-on training in systems support and web development. My goal is to simplify processes, improve productivity, and allow you to focus on what truly matters—growing your business.</p>
+                
+                <div class="brand-statement">
+                    I help startup founders, CEOs, and professional service businesses streamline their operations through executive support, project coordination, and technology-driven administrative solutions.
+                </div>
+
+                <h4 style="margin-top: 20px; text-transform: uppercase;">Core Values</h4>
+                <div class="core-values">
+                    <div class="value-item"><i>✓</i> Integrity</div>
+                    <div class="value-item"><i>✓</i> Professionalism</div>
+                    <div class="value-item"><i>✓</i> Continuous Learning</div>
+                    <div class="value-item"><i>✓</i> Accountability</div>
+                    <div class="value-item"><i>✓</i> Efficiency</div>
+                    <div class="value-item"><i>✓</i> Confidentiality</div>
+                    <div class="value-item"><i>✓</i> Excellence</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="background" class="resume-section">
+        <div class="section-header">
+            <h2>My <span>Background</span></h2>
+        </div>
+        <div class="resume-grid">
+            <div class="resume-card">
+                <h3>Education</h3>
+                <p><strong>Bachelor of Science in Information Technology</strong></p>
+                <p>Surigao State College of Technology (SSCT)<br>
+                Surigao City | 2019 – 2020</p>
+                <br>
+                <p><strong>Secondary Education</strong></p>
+                <p>New Nazareth National High School<br>
+                Dinagat Islands | 2014 – 2015</p>
+            </div>
+            <div class="resume-card">
+                <h3>Certifications & Training</h3>
+                <p><strong>Build a Free Website with WordPress</strong></p>
+                <p>Coursera Project Certificate<br>
+                Issued January 16, 2026</p>
+                <br>
+                <p><strong>DOLE-GIP Government Internship Program</strong></p>
+                <p>May 15 – August 15, 2020</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <div class="section-header">
+            <h2>My <span>Services</span></h2>
+        </div>
+        <div class="services-grid">
+            <div class="service-box">
+                <h3>Executive Support</h3>
+                <ul>
+                    <li>Calendar Management</li>
+                    <li>Inbox Management</li>
+                    <li>Meeting Coordination</li>
+                    <li>Travel Planning</li>
+                    <li>CRM Management</li>
+                </ul>
+            </div>
+            <div class="service-box">
+                <h3>Administrative Support</h3>
+                <ul>
+                    <li>Data Management</li>
+                    <li>Document Organization</li>
+                    <li>Internet Research</li>
+                    <li>Report Preparation</li>
+                    <li>Microsoft Office & Google Workspace</li>
+                </ul>
+            </div>
+            <div class="service-box">
+                <h3>IT Support</h3>
+                <ul>
+                    <li>Technical Troubleshooting</li>
+                    <li>Software Installation</li>
+                    <li>System Maintenance</li>
+                    <li>Cloud Storage Management</li>
+                    <li>Digital File Organization</li>
+                </ul>
+            </div>
+            <div class="service-box">
+                <h3>Project Coordination</h3>
+                <ul>
+                    <li>Task Tracking</li>
+                    <li>Project Scheduling</li>
+                    <li>Team Communication</li>
+                    <li>Progress Reporting</li>
+                    <li>Workflow Organization</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="tech-stack" class="tech-stack">
+        <div class="section-header">
+            <h2>Tech <span>Stack</span></h2>
+        </div>
+        <div class="tech-tags">
+            <div class="tech-tag">Microsoft 365</div>
+            <div class="tech-tag">Google Workspace</div>
+            <div class="tech-tag">WordPress</div>
+            <div class="tech-tag">Zoom</div>
+            <div class="tech-tag">Slack</div>
+            <div class="tech-tag">Microsoft Teams</div>
+            <div class="tech-tag">Trello</div>
+            <div class="tech-tag">Asana</div>
+            <div class="tech-tag">ClickUp</div>
+            <div class="tech-tag">Notion</div>
+            <div class="tech-tag">Canva</div>
+            <div class="tech-tag">ChatGPT</div>
+            <div class="tech-tag">Dropbox</div>
+            <div class="tech-tag">OneDrive</div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="section-header">
+            <h2>Get In <span>Touch</span></h2>
+        </div>
+        <div class="contact-info">
+            <div class="contact-card">
+                <h4>Phone</h4>
+                <p>09393237154</p>
+                <p>+63 930 009 9150</p>
+            </div>
+            <div class="contact-card">
+                <h4>Email</h4>
+                <p><a href="mailto:balacuit143@gmail.com">balacuit143@gmail.com</a></p>
+                <p><a href="mailto:jaysonbalacuit@gmail.com">jaysonbalacuit@gmail.com</a></p>
+            </div>
+            <div class="contact-card">
+                <h4>Location</h4>
+                <p>Brgy. Villa Pantinople, Basilisa, Dinagat Islands</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Jayson L. Balacuit. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
